@@ -5,13 +5,14 @@ import Image from 'next/image'
 import { ScrollReveal, ScrollRevealGroup } from '@/components/ScrollReveal'
 
 // Placeholder moodboard items (will come from Sanity CMS later)
+// scale: 1.5 = larger fill (Moonlit Garden, City Glow, Nebula Dust); 1.35 = smaller fill (Down the Rabbit Hole, Feline Dreams, Luna)
 const moodItems = [
-  { id: '1', image: '/assets/bubble_philosophy.png', title: 'Moonlit Garden', subtitle: 'Ethereal light', category: 'Nature' },
-  { id: '2', image: '/assets/bubble_fables.png', title: 'Feline Dreams', subtitle: 'Cat nap cosmos', category: 'Feline' },
-  { id: '3', image: '/assets/bubble_cosmic.png', title: 'Nebula Dust', subtitle: 'Cosmic shimmer', category: 'Space' },
-  { id: '4', image: '/assets/bubble_urban.png', title: 'City Glow', subtitle: 'Neon reflections', category: 'Urban' },
-  { id: '5', image: '/assets/bubble_rabbit.png', title: 'Down the Rabbit Hole', subtitle: 'Wonderland vibes', category: 'Fantasy' },
-  { id: '6', image: '/assets/moon.png', title: 'Luna', subtitle: 'Crescent whisper', category: 'Space' },
+  { id: '1', image: '/assets/bubble_philosophy.png', title: 'Moonlit Garden', subtitle: 'Ethereal light', category: 'Nature', scale: 1.5 },
+  { id: '2', image: '/assets/bubble_fables.png', title: 'Feline Dreams', subtitle: 'Cat nap cosmos', category: 'Feline', scale: 1.35 },
+  { id: '3', image: '/assets/bubble_cosmic.png', title: 'Nebula Dust', subtitle: 'Cosmic shimmer', category: 'Space', scale: 1.5 },
+  { id: '4', image: '/assets/bubble_urban.png', title: 'City Glow', subtitle: 'Neon reflections', category: 'Urban', scale: 1.5 },
+  { id: '5', image: '/assets/bubble_rabbit.png', title: 'Down the Rabbit Hole', subtitle: 'Wonderland vibes', category: 'Fantasy', scale: 1.06 },
+  { id: '6', image: '/assets/moon.png', title: 'Luna', subtitle: 'Crescent whisper', category: 'Space', scale: 1.35 },
 ]
 
 const categories = ['All', 'Nature', 'Feline', 'Space', 'Urban', 'Fantasy']
@@ -93,15 +94,15 @@ export default function MoodboardPage() {
             <div key={item.id} className="group cursor-pointer text-center">
               <div
                 className="relative w-full aspect-square rounded-full overflow-hidden mb-3
+                            ring-2 ring-[var(--accent)]/30 ring-inset
                             group-hover:shadow-[0_4px_20px_rgba(232,160,180,0.25)]
                             group-hover:scale-105
-                            transition-all duration-500 ease-out"
-                style={{ backgroundColor: 'var(--accent-soft)', border: '2px solid var(--accent)' }}>
+                            transition-all duration-500 ease-out">
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
-                  className={`${item.image.includes('moon.png') ? 'object-contain p-4' : 'object-cover'} group-hover:scale-110 transition-transform duration-500`}
+                  className={`${item.image.includes('moon.png') ? 'object-contain p-4' : 'object-cover'} ${item.scale === 1.5 ? 'scale-150 group-hover:scale-[1.65]' : item.scale === 1.35 ? 'scale-[1.35] group-hover:scale-150' : 'scale-[1.06] group-hover:scale-[1.2]'} transition-transform duration-500`}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                 />
               </div>
@@ -142,16 +143,15 @@ export default function MoodboardPage() {
                 }}
               >
                 <div
-                  className="relative w-full h-full rounded-full overflow-hidden
+                  className="relative w-full h-full rounded-full overflow-hidden ring-2 ring-[var(--accent)]/30 ring-inset
                               group-hover:shadow-[0_6px_30px_rgba(232,160,180,0.3)]
                               group-hover:scale-110
-                              transition-all duration-500 ease-out"
-                  style={{ backgroundColor: 'var(--accent-soft)', border: '2px solid var(--accent)' }}>
+                              transition-all duration-500 ease-out">
                   <Image
                     src={item.image}
                     alt={item.title}
                     fill
-                    className={`${item.image.includes('moon.png') ? 'object-contain p-4' : 'object-cover'} group-hover:scale-110 transition-transform duration-500`}
+                    className={`${item.image.includes('moon.png') ? 'object-contain p-4' : 'object-cover'} ${item.scale === 1.5 ? 'scale-150 group-hover:scale-[1.65]' : item.scale === 1.35 ? 'scale-[1.35] group-hover:scale-150' : 'scale-[1.06] group-hover:scale-[1.2]'} transition-transform duration-500`}
                     sizes="200px"
                   />
                 </div>
