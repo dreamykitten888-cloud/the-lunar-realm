@@ -102,7 +102,7 @@ export default function MoodboardPage() {
                   src={item.image}
                   alt={item.title}
                   fill
-                  className={`${item.image.includes('moon.png') ? 'object-contain p-4' : 'object-cover'} ${item.scale === 1.5 ? 'scale-150 group-hover:scale-[1.65]' : item.scale === 1.35 ? 'scale-[1.35] group-hover:scale-150' : 'scale-[1.06] group-hover:scale-[1.2]'} transition-transform duration-500`}
+                  className={`${item.image.includes('moon.png') ? 'object-contain object-[80%_50%] p-4' : 'object-cover'} ${item.scale === 1.5 ? 'scale-150 group-hover:scale-[1.65]' : item.scale === 1.35 ? 'scale-[1.35] group-hover:scale-150' : 'scale-[1.06] group-hover:scale-[1.2]'} transition-transform duration-500`}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                 />
               </div>
@@ -151,7 +151,7 @@ export default function MoodboardPage() {
                     src={item.image}
                     alt={item.title}
                     fill
-                    className={`${item.image.includes('moon.png') ? 'object-contain p-4' : 'object-cover'} ${item.scale === 1.5 ? 'scale-150 group-hover:scale-[1.65]' : item.scale === 1.35 ? 'scale-[1.35] group-hover:scale-150' : 'scale-[1.06] group-hover:scale-[1.2]'} transition-transform duration-500`}
+                    className={`${item.image.includes('moon.png') ? 'object-contain object-[80%_50%] p-4' : 'object-cover'} ${item.scale === 1.5 ? 'scale-150 group-hover:scale-[1.65]' : item.scale === 1.35 ? 'scale-[1.35] group-hover:scale-150' : 'scale-[1.06] group-hover:scale-[1.2]'} transition-transform duration-500`}
                     sizes="200px"
                   />
                 </div>
